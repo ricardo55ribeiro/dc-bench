@@ -56,6 +56,14 @@ MAX_STATE_TOKENS = 400
 # already built is invalidated.
 STATE_TAG = os.environ.get("MERIDIAN_STATE_TAG", "")
 
+
+def _state_tag(method):
+    # Separate corrected ReSum artifacts from the published baseline caches
+    if method == "resum":
+        return "_".join(filter(None, (STATE_TAG, "recursive_v1")))
+    return STATE_TAG
+
+
 # A thinking-only actor (Qwen3-30B-A3B-Thinking) cannot be told not to think:
 # its template has no enable_thinking switch, and the reasoning is emitted
 # before the answer. Two consequences for the WRITER, and both are silent
@@ -174,9 +182,9 @@ INIT = {
 
 UPDATE = {
     # ReSum (arXiv 2509.13313) Appendix B, "Prompt for Context Summarization",
-    # verbatim. {state} is the raw transcript accumulated since the last
-    # collapse, NOT a previous summary -- ReSum resets the working history and
-    # continues from (task, summary), it does not accrete summaries.
+    # The first fold sees raw history; subsequent folds also see the last summary
+    # See WebResummer/src/summary_utils.py in the reference implementation
+    # Keep one replacement summary rather than appending summaries indefinitely
     # Deviation: the paper's best variant trains a dedicated summariser
     # (ReSumTool-30B); this is its training-free baseline, run on the actor.
     "resum": ("You are an expert at analyzing conversation history and extracting "
@@ -747,13 +755,18 @@ def _advance(client, method, sched, state, s, task, rules, case, n):
             st = _m1_replan(client, task, rules, st, case)
         return json.dumps(st)
     if sched == "budget":
-        # ReSum: accumulate the raw transcript; when it crosses the trigger,
-        # summarise it and RESET, continuing from (task, summary). The summary
-        # replaces the history rather than accreting alongside it.
+        # ReSum: fold the previous summary together with newly accumulated steps
+        # Keep the existing raw-tail trigger for a controlled baseline correction
         st = json.loads(state)
         st["tail"] = (st["tail"] + "\n\n" + _step_text(s)).strip()
         if _est_tokens(st["tail"]) > RESUM_TRIGGER:
-            prompt = UPDATE[method].format(task=task, state=st["tail"])
+            history = st["tail"]
+            if st["summary"]:
+                history = ("Last Summary\n" + st["summary"] +
+                           "\n\nNew Conversation History\n" + history)
+            prompt = UPDATE[method].format(task=task, state=history)
+            if st["summary"]:
+                prompt += "\nCombine relevant previous and new information in one updated summary."
             assert case["question"] not in prompt      # never sees the probe
             st["summary"] = _gen(client, prompt)
             st["tail"] = ""
@@ -856,7 +869,8 @@ def stream(client, store, method, case, steps):
     # The empty default must hash EXACTLY as before the tag existed, or every
     # state already on disk is orphaned and silently rebuilt.
     _k = f"{method}|{task}|{rules}"
-    h = hashlib.sha256((f"{STATE_TAG}|{_k}" if STATE_TAG else _k).encode())
+    tag = _state_tag(method)
+    h = hashlib.sha256((f"{tag}|{_k}" if tag else _k).encode())
     key0 = h.hexdigest()
 
     def init():
@@ -902,7 +916,8 @@ def main():
     a = ap.parse_args()
     cases = read_jsonl(f"{a.prefix}_mem.jsonl")
     os.makedirs("states", exist_ok=True)
-    suffix = f"_{STATE_TAG}" if STATE_TAG else ""
+    tag = _state_tag(a.method)
+    suffix = f"_{tag}" if tag else ""
     main_cache = f"states/{a.prefix}_{a.method}{suffix}.jsonl"
     shard = ps.shard_suffix(a.shard)
     store = Store(main_cache[:-len(".jsonl")] + shard + ".jsonl",

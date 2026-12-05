@@ -173,6 +173,8 @@ def build(server, src, script, method, schedule, extra=(), tag=None, workers=8):
 
 
 def outputs(d, method):
+    if method == "resum":
+        method = "resum_recursive_v1"
     return {k: (d / f"s_{method}_{k}.jsonl").read_bytes() for k in ("pairs", "arms", "probes")}
 
 
@@ -210,9 +212,8 @@ def test_new_schedules_are_identical_and_cheaper(server, sample, script, method)
         # identical prompt files, byte for byte, and an identical state cache
         assert outputs(d, method) == outputs(ref_dir, method), sched
         assert cache(d, method) == cache(ref_dir, method), sched
-        # exactly the reference's model calls: the same prompts, each as many
-        # times as a one-thread build sends it (a prompt can legitimately recur
-        # under two keys -- ReSum's tail after a reset -- so compare multisets)
+        # exactly the reference's model calls: compare multisets because
+        # distinct prefix keys can legitimately produce identical prompts
         assert Counter(new) == Counter(ref), sched
         got[sched] = len(new)
     # the concurrent old schedule sends everything the reference does, plus repeats
