@@ -1,0 +1,130 @@
+{
+  "domains": {
+    "northwind": {
+      "pairs": 100,
+      "published_pair_success": 16,
+      "structural_collisions": 30,
+      "structural_collision_pair_success": 0,
+      "identical_published_prompts": 4,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 4,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 4
+    },
+    "railplan": {
+      "pairs": 100,
+      "published_pair_success": 23,
+      "structural_collisions": 27,
+      "structural_collision_pair_success": 0,
+      "identical_published_prompts": 9,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 9,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 9
+    },
+    "tabletop": {
+      "pairs": 100,
+      "published_pair_success": 17,
+      "structural_collisions": 31,
+      "structural_collision_pair_success": 0,
+      "identical_published_prompts": 11,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 11,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 11
+    },
+    "gatefold": {
+      "pairs": 100,
+      "published_pair_success": 14,
+      "structural_collisions": 37,
+      "structural_collision_pair_success": 0,
+      "identical_published_prompts": 8,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 8,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 8
+    },
+    "carousel": {
+      "pairs": 100,
+      "published_pair_success": 17,
+      "structural_collisions": 24,
+      "structural_collision_pair_success": 1,
+      "identical_published_prompts": 8,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 8,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 8
+    },
+    "deskflow": {
+      "pairs": 100,
+      "published_pair_success": 9,
+      "structural_collisions": 33,
+      "structural_collision_pair_success": 2,
+      "identical_published_prompts": 14,
+      "identical_published_prompt_pair_success": 1,
+      "identical_published_prompts_in_structural_subset": 13,
+      "identical_published_prompts_in_structural_subset_pair_success": 1,
+      "identical_published_prompts_with_disjoint_correct_sets": 14
+    },
+    "pocketflow": {
+      "pairs": 100,
+      "published_pair_success": 0,
+      "structural_collisions": 65,
+      "structural_collision_pair_success": 0,
+      "identical_published_prompts": 22,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 22,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 22
+    },
+    "retaildesk": {
+      "pairs": 100,
+      "published_pair_success": 16,
+      "structural_collisions": 19,
+      "structural_collision_pair_success": 0,
+      "identical_published_prompts": 12,
+      "identical_published_prompt_pair_success": 0,
+      "identical_published_prompts_in_structural_subset": 11,
+      "identical_published_prompts_in_structural_subset_pair_success": 0,
+      "identical_published_prompts_with_disjoint_correct_sets": 12
+    }
+  },
+  "total": {
+    "pairs": 800,
+    "published_pair_success": 112,
+    "structural_collisions": 266,
+    "structural_collision_pair_success": 3,
+    "identical_published_prompts": 88,
+    "identical_published_prompt_pair_success": 1,
+    "identical_published_prompts_in_structural_subset": 86,
+    "identical_published_prompts_in_structural_subset_pair_success": 1,
+    "identical_published_prompts_with_disjoint_correct_sets": 88
+  },
+  "sha256": {
+    "northwind/northwind_release_mem.jsonl": "b65b4156c624cfdc2f2492883f0ed9a0532f5ee90a29bc9d75d19e37981ae800",
+    "northwind/northwind_release_resum_arms.jsonl": "590178dd1466f809b47b03cdfd196da3bbad3b8f2dccebd705f0adaad7ff09c9",
+    "northwind/results/northwind_release_resum_arms_reason.jsonl": "0f21be4e5dcafc1b110e08b8b3968a687e9e06ac31753c69cc4160dd37b3bba5",
+    "railplan/railplan_release_mem.jsonl": "36d2324037aca547a2eb2a87451ec99112f68005cba21dd9a724615f9143fc9a",
+    "railplan/railplan_release_resum_arms.jsonl": "d26fc0e0c22b10fa9a2f2c76267800829dbaa5a0542b6d47ad07cd4b74b7f56d",
+    "railplan/results/railplan_release_resum_arms_reason.jsonl": "8535406587212f643fbe7eb0b79898700bd0a06c4edc050017e1d4978717b26b",
+    "tabletop/tabletop_release_mem.jsonl": "20e8b2b73eb8dfe0e45226dcb47dad1e3c6f627bb6f38e5e034b5309e7ba61cc",
+    "tabletop/tabletop_release_resum_arms.jsonl": "7b570e690a00dc0151ff4d6d65c87a7aca51831a8a3df2d04553083c2d890f21",
+    "tabletop/results/tabletop_release_resum_arms_reason.jsonl": "cb8c39531247d5d89046b9fbb726c4530977cf335eb3389e4260ccac7d5b09d0",
+    "gatefold/gatefold_release_mem.jsonl": "8e84bb08b9a00797b5b34241f488019d2164ea991cac55f6bff88326f2e5d253",
+    "gatefold/gatefold_release_resum_arms.jsonl": "1cad89886fb601b9c9aef37b19b6fa603055cee0d9ec843111ce86067462fab5",
+    "gatefold/results/gatefold_release_resum_arms_reason.jsonl": "93c94e78bb6b8afed1d745d20c9eb5dfc01aeb9376e5ac2c57d4c7258172b07c",
+    "carousel/carousel_release_mem.jsonl": "db4ce0e698beba95acee88ec7149feaf660459259b9913acaab5cafcb61ed5a4",
+    "carousel/carousel_release_resum_arms.jsonl": "14ec4d237ae19b0b604a5dc19935e81fa45f8f73598e7b78125dc178bb9d5590",
+    "carousel/results/carousel_release_resum_arms_reason.jsonl": "b3d3317e3f7a39340a8835ff0f85a30da84115070d4cbf2a225d3501b0aa5207",
+    "deskflow/deskflow_release_mem.jsonl": "81ee94e5cad3f4ab8620d9ec30f7ec67cef93f46919960abbf5695f8b50775c6",
+    "deskflow/deskflow_release_resum_arms.jsonl": "b8df0ac262045b289b41c3dfd40265998388347324fb41b187046d2838db47bb",
+    "deskflow/results/deskflow_release_resum_arms_reason.jsonl": "887a72f26e212179faa9c33f772adbeee3ce6a23ff695afdd0329b3857a291eb",
+    "pocketflow/pocketflow_release_mem.jsonl": "98646ff475466a4c1cd100a169324aee05b7065f5f39a431532415a5ebfa42b8",
+    "pocketflow/pocketflow_release_resum_arms.jsonl": "bc74d04688c38353fd2df0d1aa943384aa7ddfbfdc98a7e2e7b2faa17eae82d9",
+    "pocketflow/results/pocketflow_release_resum_arms_reason.jsonl": "73270be4b9aecfa7a4f5aace9972364164e6cf9f3a352d208ee3afe3c2c0c175",
+    "retaildesk/retaildesk_release_mem.jsonl": "8ef9db7d267d1100ec2ab8d08b738afd7a0e448f0431376e889588d1907ec5d5",
+    "retaildesk/retaildesk_release_resum_arms.jsonl": "c7d8faab637acf77f17684a8706e84529d0599335d0a50a31f7edd09a9e20bb8",
+    "retaildesk/results/retaildesk_release_resum_arms_reason.jsonl": "61f72b5a8073dc4fe08e6bcaf05a8d3f3cf6db9dcd3dcc77de93f586d177882d"
+  },
+  "interpretation": "Released legacy prompts and outcomes only; not a corrected-model rerun"
+}

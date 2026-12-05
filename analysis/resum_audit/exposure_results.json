@@ -1,0 +1,69 @@
+{
+  "domains": {
+    "northwind": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 192,
+      "pairs_with_any_second_fold": 96,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 30
+    },
+    "railplan": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 190,
+      "pairs_with_any_second_fold": 95,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 27
+    },
+    "tabletop": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 190,
+      "pairs_with_any_second_fold": 95,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 31
+    },
+    "gatefold": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 190,
+      "pairs_with_any_second_fold": 95,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 37
+    },
+    "carousel": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 184,
+      "pairs_with_any_second_fold": 92,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 24
+    },
+    "deskflow": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 200,
+      "pairs_with_any_second_fold": 100,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 33
+    },
+    "pocketflow": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 200,
+      "pairs_with_any_second_fold": 100,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 65
+    },
+    "retaildesk": {
+      "pairs": 100,
+      "arms": 200,
+      "arms_with_two_or_more_folds": 186,
+      "pairs_with_any_second_fold": 93,
+      "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 19
+    }
+  },
+  "total": {
+    "pairs": 800,
+    "arms": 1600,
+    "arms_with_two_or_more_folds": 1532,
+    "pairs_with_any_second_fold": 766,
+    "pairs_with_identical_final_writer_input_and_tail_but_different_folded_prefix": 266
+  },
+  "trigger_estimated_tokens": 4000,
+  "interpretation": "Exposure and deterministic-input collision counts, not measured accuracy loss"
+}
